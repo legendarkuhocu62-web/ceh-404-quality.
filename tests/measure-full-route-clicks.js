@@ -104,7 +104,7 @@ const navigation=new Set([
    }
    await click('saveFinal');await click('committeeStart');await ensureScene('S05');
    // S05–S08 · committee, documents, task, operative decision, end.
-   await click('committeeChoose','conditions');await click('s05Continue');await click('s05ToS06');
+   await click('committeeChoose','conditions');await click('s05Continue');await readDialogue('S05:notice:gromov');await click('s05ToS06');
    await ensureScene('S06');
    for(const id of ['shipping','route','grinding']){
      await click('orderDoc',id);await click('orderCloseDoc');
