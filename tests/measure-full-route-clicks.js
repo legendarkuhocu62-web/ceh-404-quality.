@@ -63,7 +63,12 @@ const navigation=new Set([
    await page.locator('#name').fill('Тест');
    await click('badge');await click('next','S01');await ensureScene('S01');
    // S01 · mentor opening, all three required questions.
-   for(let n=0;n<4;n++){await readDialogue('S01:intro:'+n);await click('introNext');}
+   if(width>=1024){
+     await readDialogue('S01:intro:0:joined');await click('introNext','skipSecondIntro');
+     for(let n=2;n<4;n++){await readDialogue('S01:intro:'+n);await click('introNext');}
+   }else{
+     for(let n=0;n<4;n++){await readDialogue('S01:intro:'+n);await click('introNext');}
+   }
    for(const id of ['start','problems','offers']){
      await click('ask',id);await readDialogue('S01:reply:'+id);
      await click('replyClose');
@@ -105,9 +110,14 @@ const navigation=new Set([
    }
    await click('saveFinal');await click('committeeStart');await ensureScene('S05');
    // S05–S08 · committee, documents, task, operative decision, end.
-   await click('committeeChoose','conditions');await click('s05Continue');await readDialogue('S05:notice:gromov');await click('s05ToS06');
-   await ensureScene('S06');
-   await readDialogue('S06:intro:gromov');await click('s06ReadDocs');
+   await click('committeeChoose','conditions');
+   if(label==='v5'){
+     await click('orderStart');await ensureScene('S06');
+   }else{
+     await click('s05Continue');await readDialogue('S05:notice:gromov');await click('s05ToS06');
+     await ensureScene('S06');
+     await readDialogue('S06:intro:gromov');await click('s06ReadDocs');
+   }
    for(const id of ['shipping','route','grinding']){
      await click('orderDoc',id);await click('orderCloseDoc');
    }
