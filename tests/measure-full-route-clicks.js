@@ -12,7 +12,7 @@ const navigation=new Set([
  's00next','next','introNext','replyClose','s02Conclude','s03Conclusion',
  'gromovNext','eduContinue','eduGoTask','startEdu','committeeStart',
  'orderStart','orderTask','orderToS07','orderToS08','catalog','finish',
- 'review','saveFinal','confirmHyp','s02Open'
+ 'review','saveFinal','confirmHyp','s02Open','s06ReadDocs'
 ]);
 (async()=>{
  const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
@@ -85,7 +85,8 @@ const navigation=new Set([
    await click('priority','losses');await click('catalog');
    await click('catalogOpen','C');await click('catalogAdd','C');
    await click('review');await click('finish');
-   // The duplicate EDU intro screen was removed; EDU-01 opens on its documents page.
+   // The historical v5 build still has the short EDU introduction; current main skips it.
+   if(label==='v5')await click('startEdu');
    await click('eduGoTask');
    await page.locator('#edu-low').fill('19.95');
    await page.locator('#edu-high').fill('20.05');
@@ -106,6 +107,7 @@ const navigation=new Set([
    // S05–S08 · committee, documents, task, operative decision, end.
    await click('committeeChoose','conditions');await click('s05Continue');await readDialogue('S05:notice:gromov');await click('s05ToS06');
    await ensureScene('S06');
+   await readDialogue('S06:intro:gromov');await click('s06ReadDocs');
    for(const id of ['shipping','route','grinding']){
      await click('orderDoc',id);await click('orderCloseDoc');
    }
