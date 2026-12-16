@@ -85,7 +85,8 @@ const navigation=new Set([
    await click('priority','losses');await click('catalog');
    await click('catalogOpen','C');await click('catalogAdd','C');
    await click('review');await click('finish');
-   await click('startEdu');await click('eduGoTask');
+   // The duplicate EDU intro screen was removed; EDU-01 opens on its documents page.
+   await click('eduGoTask');
    await page.locator('#edu-low').fill('19.95');
    await page.locator('#edu-high').fill('20.05');
    await click('edu1');await click('eduContinue');
