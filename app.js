@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const d=window.CEH_DATA,L=window.CEH_LOGIC,D=window.CEH_DIALOGUE,O=window.CEH_S06_S08_PREP,app=document.getElementById('app'),key='ceh404.rebuilt.qa50.20261108';
+const d=window.CEH_DATA,L=window.CEH_LOGIC,D=window.CEH_DIALOGUE,O=window.CEH_S06_S08_PREP,app=document.getElementById('app'),key='ceh404.quality.mdk0101.20261216';
 const INVESTMENT_IMAGE_IDS={"A":"15D-LxpZJ6TM6Okyj9d7hGycq9B5chkGo","B":"1_lGMCZtgH8y3Lw2EJxrkbu4c0Q9a8ZJg","C":"1r6YYWkhtOj0C871WZLDkwFsIr_PS-kow","D":"1zH0Sky2pJbyMk6qbb0WhdErfI_TKE_Jf","E":"1HFI1GHkz1ZqGC7KazXdLOsSGfwDT9JWn","F":"1G_687hAS3B9OstBgMzfI_fX08lMCbpfY","G":"15aIs9zLjd1N0dtG_0IVmjvceBHWICqS4","H":"1xEI2FWSmzXVU-3QDLitoIHr_-i76dSdj","I":"1lCBaS6H9xmzp9wm3KpNfhwFu3aLdCZyc","J":"1Sq7IhrZ8DDjtUOca77Nmm3Oyu8ExJdGb","K":"1iGVXtESXqUWZjuN6I64b1eC5nmvh7WE-","L":"1XKLQSBxwA8L2aLIpIsvyCLJohbYEvC9F","M":"1dM03d_dg35ENzi9ZlUHgJ3rLgG0sDxXl"};
 let s;try{s=L.validState(JSON.parse(localStorage.getItem(key)||'null'))}catch(_){s=L.initial()}
 // Preserve older EDU-01 saves while skipping the duplicate document-intro screen.
