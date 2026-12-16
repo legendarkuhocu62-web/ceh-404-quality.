@@ -2,7 +2,7 @@
 // S04: choose exactly one priority; three S03 specialists and three S06 documents are unrelated gates.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
-const KEY='ceh404.rebuilt.qa50.20261108';
+const KEY='ceh404.quality.mdk0101.20261216';
 
 (async()=>{
  const browser=await chromium.launch({headless:true,args:['--no-sandbox']});

@@ -1,7 +1,7 @@
 'use strict';
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
-const KEY='ceh404.rebuilt.qa50.20261108';
+const KEY='ceh404.quality.mdk0101.20261216';
 const ID=['BG-D','BG-M','CARD-02','CARD-03','ICON-COMPLETE','DECOR-DOMINO','DECOR-LAUREL'];
 (async()=>{
  const browser=await chromium.launch({headless:true,args:['--no-sandbox']});

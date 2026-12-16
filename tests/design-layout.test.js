@@ -2,7 +2,7 @@
    Uses the same headless Playwright dependency as other project tests. */
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
-const key='ceh404.rebuilt.qa50.20261108';
+const key='ceh404.quality.mdk0101.20261216';
 (async()=>{
  const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
  const sizes=[[390,844],[768,1024],[1366,768]];

@@ -3,7 +3,7 @@
 'use strict';
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
-const KEY='ceh404.rebuilt.qa50.20261108';
+const KEY='ceh404.quality.mdk0101.20261216';
 const cases=[];
 for(let n=0;n<4;n++)cases.push({id:'S01 intro '+n,state:{scene:'S01',s01:n}});
 for(const id of ['start','problems','offers'])cases.push({id:'S01 reply '+id,state:{scene:'S01',s01:4,reply:id}});

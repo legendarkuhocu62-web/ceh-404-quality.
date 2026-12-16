@@ -1,6 +1,6 @@
 'use strict';
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
-const KEY='ceh404.rebuilt.qa50.20261108';
+const KEY='ceh404.quality.mdk0101.20261216';
 (async()=>{
  const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
  try{

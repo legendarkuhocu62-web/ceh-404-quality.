@@ -5,7 +5,7 @@ const assert=require('node:assert/strict');
 (async()=>{
  const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
  const base='http://127.0.0.1:8765/';
- const key='ceh404.rebuilt.qa50.20261108';
+ const key='ceh404.quality.mdk0101.20261216';
  const variants=[
   {scene:'S01',s01:0}, {scene:'S01',s01:2},
   {scene:'S02',s02Step:'intro'},

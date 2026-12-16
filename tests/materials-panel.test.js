@@ -1,7 +1,7 @@
 /* Materials panel regression: scene gating, read-only history and live form preservation. */
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
-const KEY='ceh404.rebuilt.qa50.20261108';
+const KEY='ceh404.quality.mdk0101.20261216';
 (async()=>{
  const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
  for(const [width,height] of [[390,844],[1366,768]]){

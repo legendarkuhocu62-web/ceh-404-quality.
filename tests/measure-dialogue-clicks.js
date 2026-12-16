@@ -3,7 +3,7 @@
    Checkout determined by the workflow matrix. */
 const {chromium}=require('playwright');
 const fs=require('node:fs');
-const KEY='ceh404.rebuilt.qa50.20261108';
+const KEY='ceh404.quality.mdk0101.20261216';
 const label=process.env.SNAPSHOT_LABEL||'unknown';
 const cases=[];
 for(let n=0;n<4;n++)cases.push({id:'S01 intro '+n,state:{scene:'S01',s01:n}});

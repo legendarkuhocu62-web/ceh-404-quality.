@@ -1,6 +1,6 @@
 'use strict';
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
-const key='ceh404.rebuilt.qa50.20261108';
+const key='ceh404.quality.mdk0101.20261216';
 async function assertS08NoScroll(page,where){
  const info=await page.evaluate(()=>{
   const screen=document.querySelector('.s08-screen');

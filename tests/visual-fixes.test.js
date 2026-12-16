@@ -5,7 +5,7 @@ const assert=require('node:assert/strict');
 (async()=>{
 const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
 const base='http://127.0.0.1:8765/';
-const key='ceh404.rebuilt.qa50.20261108';
+const key='ceh404.quality.mdk0101.20261216';
 const sizes=[[390,844],[1024,768],[1366,768],[1920,1080]];
 for(const [width,height] of sizes){
  const page=await browser.newPage({viewport:{width,height}});

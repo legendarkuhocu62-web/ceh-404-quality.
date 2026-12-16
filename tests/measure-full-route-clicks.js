@@ -7,7 +7,7 @@ const fs=require('node:fs');
 const assert=require('node:assert/strict');
 const label=process.env.SNAPSHOT_LABEL||'snapshot';
 const sha=process.env.SNAPSHOT_SHA||'unspecified';
-const key='ceh404.rebuilt.qa50.20261108';
+const key='ceh404.quality.mdk0101.20261216';
 const navigation=new Set([
  's00next','next','introNext','replyClose','s02Conclude','s03Conclusion',
  'gromovNext','eduContinue','eduGoTask','startEdu','committeeStart',

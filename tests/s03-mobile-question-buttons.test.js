@@ -7,7 +7,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   await page.goto('http://127.0.0.1:8765/');
   for(const [id,parts] of Object.entries({andrey:['Что вы думаете','об оборудовании?'],irina:['Что важно проверить','в потерях?'],marina:['Что важно для','бюджета?']})){
    await page.evaluate(id=>{
-    const k='ceh404.rebuilt.qa50.20261108',s=window.CEH_LOGIC.initial();
+    const k='ceh404.quality.mdk0101.20261216',s=window.CEH_LOGIC.initial();
     localStorage.setItem(k,JSON.stringify({...s,scene:'S03',s03Person:id,s03QuestionMode:'speech',name:'Тест'}));
    },id);
    await page.reload();

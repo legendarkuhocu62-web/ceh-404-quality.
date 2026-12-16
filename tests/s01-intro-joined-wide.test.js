@@ -2,7 +2,7 @@
 // Original two Irina statements merge only for wide screens.
 // On mobile and old saves, all four original source fragments remain in order.
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
-const KEY='ceh404.rebuilt.qa50.20261108';
+const KEY='ceh404.quality.mdk0101.20261216';
 (async()=>{
  const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
  try{

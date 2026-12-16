@@ -1,7 +1,7 @@
 /* S00 mobile badge screen: CH1-IMG-023, isolated image/layer responsive checks. */
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
-const KEY='ceh404.rebuilt.qa50.20261108';
+const KEY='ceh404.quality.mdk0101.20261216';
 (async()=>{
  const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
  for(const [width,height] of [[320,568],[375,667],[390,600],[390,844],[430,932],[720,740],[1024,768]]){

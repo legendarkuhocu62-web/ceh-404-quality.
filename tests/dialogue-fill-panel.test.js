@@ -8,7 +8,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   await page.goto('http://127.0.0.1:8765/');
   await page.evaluate(()=>{
    const s=window.CEH_LOGIC.initial();s.name='Тест';s.scene='S01';s.s01=3;
-   localStorage.setItem('ceh404.rebuilt.qa50.20261108',JSON.stringify(s));
+   localStorage.setItem('ceh404.quality.mdk0101.20261216',JSON.stringify(s));
   });
   await page.reload();
   await page.locator('.game-dialogue--scene .game-dialogue__panel').waitFor();
@@ -63,7 +63,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
     const s=window.CEH_LOGIC.initial();
     Object.assign(s,{name:'Тест',scene:'S02',s02Step:'feedback',
      hypothesis:'insufficient',hypothesisConfirmed:true});
-    localStorage.setItem('ceh404.rebuilt.qa50.20261108',JSON.stringify(s));
+    localStorage.setItem('ceh404.quality.mdk0101.20261216',JSON.stringify(s));
    });
    await page.reload();
    await page.locator('.game-dialogue--scene .game-dialogue__panel').waitFor();
