@@ -63,7 +63,7 @@ const navigation=new Set([
    await page.locator('#name').fill('Тест');
    await click('badge');await click('next','S01');await ensureScene('S01');
    // S01 · mentor opening, all three required questions.
-   if(width>=1024){
+   if(width>=1024&&label!=='v5'){
      await readDialogue('S01:intro:0:joined');await click('introNext','skipSecondIntro');
      for(let n=2;n<4;n++){await readDialogue('S01:intro:'+n);await click('introNext');}
    }else{
