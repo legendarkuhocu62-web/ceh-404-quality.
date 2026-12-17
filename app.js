@@ -329,7 +329,8 @@ function render(){document.body.classList.toggle('s00-mobile-cover-active',s.sce
  }else if(s.s04Mode==='savedFinal'){
   h+='<section class="s04-saved__result" aria-label="Итоги инвестиционного предложения"><h2><span class="s04-saved__check" aria-hidden="true">✓</span>Портфель сохранён</h2><p class="s04-saved__portfolio"><strong>Окончательный портфель:</strong> '+e((s.finalSelected||s.selected).join(', '))+' · '+L.spent({...s,selected:s.finalSelected||s.selected})+' млн у.е.</p><p class="s04-saved__edu"><span aria-hidden="true">✓</span> EDU-01 пройден.</p></section><section class="s04-saved__next" aria-label="Следующий этап"><span class="s04-saved__next-icon" aria-hidden="true">➜</span><p>Рекомендация подготовлена. Следующий этап — заседание инвестиционного комитета.</p></section><div class="s04-saved__actions">'+btn('Перейти к заседанию','committeeStart','','primary')+'</div>';
  }
- if(!['gromov','eduIntro','edu'].includes(s.s04Mode))html=frame(A.engineer,h+'</div>','investment-scene');
+ if(s.s04Mode==='edu')html=frame(A.engineer,h+'</div>','investment-scene');
+ else if(!['gromov','eduIntro'].includes(s.s04Mode))html=frame(A.engineer,h+'</div>','investment-scene');
  }else if(s.scene==='S05'){
   const choices=[
    {id:'conditions',label:'Обозначить предположения и предложить проверку условий'},
