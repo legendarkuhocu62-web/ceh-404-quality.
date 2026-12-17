@@ -11,8 +11,13 @@ const key='ceh404.quality.mdk0101.20261216';
     const s=window.CEH_LOGIC.initial();
     localStorage.setItem(key,JSON.stringify({...s,scene:'S04',s04Mode:'eduIntro',selected:['A'],name:'Анна'}));
   },key);await page.reload();
-  // Old EDU-01 saves in mode eduIntro migrate directly to the current
-  // approved document viewer; the duplicate intro is intentionally gone.
+  // The approved EDU-01 flow keeps the OTK introduction as a separate
+  // scene; the learner explicitly opens the source documents from there.
+  const intro=page.locator('.otk-intro');
+  await intro.waitFor({state:'visible'});
+  assert.match(await intro.innerText(),/60% дефектов выявляется на финальном контроле/);
+  assert.equal(await page.locator('.edu-reference').count(),0,'documents must not bypass the OTK introduction');
+  await page.locator('[data-act="startEdu"]').click();
   const docs=page.locator('.edu-reference .edu-document-card--row');
   await docs.first().waitFor({state:'visible'});
   assert.equal(await docs.count(),2,'legacy EDU-01 save must expose both approved documents');
