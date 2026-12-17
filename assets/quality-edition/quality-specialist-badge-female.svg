@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 1536 1024" role="img" aria-labelledby="title desc">
+<title id="title">Пропуск специалиста по управлению качеством</title>
+<desc id="desc">Учебный пропуск ЦЕХ 404 с должностью специалиста по управлению качеством.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#071321"/><stop offset="1" stop-color="#26394e"/></linearGradient>
+ <linearGradient id="card" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e9eef3"/></linearGradient>
+ <linearGradient id="orange" x2="1" y2="0"><stop stop-color="#e66b16"/><stop offset="1" stop-color="#ff8a1d"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="24"/></filter>
+ <clipPath id="portrait"><rect x="370" y="420" width="280" height="330" rx="24"/></clipPath>
+</defs>
+<rect width="1536" height="1024" fill="url(#bg)"/>
+<path d="M-60 80 C280 70 360 170 510 350" fill="none" stroke="#132d48" stroke-width="88" stroke-linecap="round"/>
+<path d="M-60 80 C280 70 360 170 510 350" fill="none" stroke="#38516a" stroke-width="5" stroke-dasharray="8 20" opacity=".7"/>
+<path d="M1040 -60 C1010 120 1015 200 1025 295" fill="none" stroke="#162e48" stroke-width="90" stroke-linecap="round"/>
+<rect x="720" y="60" width="96" height="250" rx="26" fill="#aab5c1" stroke="#e2e8ee" stroke-width="8"/>
+<rect x="738" y="130" width="60" height="78" rx="20" fill="#647487"/>
+<ellipse cx="770" cy="925" rx="520" ry="42" fill="#000" opacity=".42" filter="url(#shadow)"/>
+<rect x="214" y="260" width="1108" height="690" rx="48" fill="#8797a8" opacity=".55"/>
+<rect x="230" y="240" width="1076" height="690" rx="42" fill="url(#card)" stroke="#d7e0e9" stroke-width="14"/>
+<rect x="250" y="260" width="1036" height="650" rx="28" fill="none" stroke="#fff" stroke-width="5"/>
+<path d="M250 260h1036v28H250z" fill="#fff" opacity=".7"/>
+<g transform="translate(350 320)">
+ <circle cx="50" cy="50" r="43" fill="none" stroke="#182536" stroke-width="17"/>
+ <circle cx="50" cy="50" r="14" fill="#182536"/>
+ <g fill="#182536"><rect x="42" y="-12" width="16" height="28" rx="4"/><rect x="42" y="84" width="16" height="28" rx="4"/><rect x="-12" y="42" width="28" height="16" rx="4"/><rect x="84" y="42" width="28" height="16" rx="4"/><rect x="3" y="3" width="20" height="15" rx="3" transform="rotate(-45 13 10)"/><rect x="77" y="82" width="20" height="15" rx="3" transform="rotate(-45 87 89)"/></g>
+</g>
+<text x="490" y="390" font-family="Arial,sans-serif" font-size="72" font-weight="800" fill="#172536">ЦЕХ <tspan fill="#ed741c">404</tspan></text>
+<path d="M350 410H1190" stroke="#aab5c1" stroke-width="5"/>
+<g clip-path="url(#portrait)">
+ <rect x="370" y="420" width="280" height="330" fill="#cbd5df"/>
+ <rect x="370" y="420" width="280" height="330" fill="#8ea1b5" opacity=".25"/>
+ <path d="M425 750V590c0-100 36-150 95-150s105 50 105 150v160z" fill="#34485d"/>
+ <ellipse cx="510" cy="555" rx="68" ry="84" fill="#d9b7a1"/>
+ <path d="M438 555c-14-100 35-150 88-150 68 0 104 59 91 155-20-44-35-68-90-75-26 39-50 60-89 70z" fill="#263446"/>
+ <path d="M450 750c8-90 35-132 60-145 25 18 44 18 67 0 34 18 53 66 62 145z" fill="#24384d"/>
+ <path d="M490 635l20 22 22-22" fill="none" stroke="#d9e1e8" stroke-width="8"/>
+</g>
+<rect x="370" y="420" width="280" height="330" rx="24" fill="none" stroke="#8b9bab" stroke-width="6"/>
+<g opacity=".22" fill="#7f91a4"><path d="M830 570v-80h42v80h34V450h42v120h34V520h42v50h34v-100h42v100h48v-150h42v150z"/></g>
+<text x="720" y="690" font-family="Arial,sans-serif" font-size="47" font-weight="700" fill="#172536">Специалист по управлению</text>
+<text x="720" y="752" font-family="Arial,sans-serif" font-size="54" font-weight="700" fill="#172536">качеством</text>
+<path d="M720 780H1190" stroke="#8796a7" stroke-width="4"/>
+<rect x="720" y="824" width="486" height="70" rx="8" fill="url(#orange)"/>
+<text x="963" y="871" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="800" letter-spacing="3" fill="#fff">СОТРУДНИК</text>
+<g fill="#172536"><rect x="370" y="805" width="13" height="72"/><rect x="392" y="805" width="6" height="72"/><rect x="407" y="805" width="18" height="72"/><rect x="434" y="805" width="7" height="72"/><rect x="451" y="805" width="12" height="72"/><rect x="474" y="805" width="5" height="72"/><rect x="488" y="805" width="20" height="72"/><rect x="518" y="805" width="8" height="72"/><rect x="536" y="805" width="14" height="72"/><rect x="560" y="805" width="6" height="72"/><rect x="575" y="805" width="18" height="72"/><rect x="602" y="805" width="8" height="72"/><rect x="620" y="805" width="16" height="72"/></g>
+<path d="M230 910h1076" stroke="#e9761b" stroke-width="10"/>
+</svg>
