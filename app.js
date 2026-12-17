@@ -2,8 +2,7 @@
 const d=window.CEH_DATA,L=window.CEH_LOGIC,D=window.CEH_DIALOGUE,O=window.CEH_S06_S08_PREP,app=document.getElementById('app'),key='ceh404.quality.mdk0101.20261216';
 const INVESTMENT_IMAGE_IDS={"A":"15D-LxpZJ6TM6Okyj9d7hGycq9B5chkGo","B":"1_lGMCZtgH8y3Lw2EJxrkbu4c0Q9a8ZJg","C":"1r6YYWkhtOj0C871WZLDkwFsIr_PS-kow","D":"1zH0Sky2pJbyMk6qbb0WhdErfI_TKE_Jf","E":"1HFI1GHkz1ZqGC7KazXdLOsSGfwDT9JWn","F":"1G_687hAS3B9OstBgMzfI_fX08lMCbpfY","G":"15aIs9zLjd1N0dtG_0IVmjvceBHWICqS4","H":"1xEI2FWSmzXVU-3QDLitoIHr_-i76dSdj","I":"1lCBaS6H9xmzp9wm3KpNfhwFu3aLdCZyc","J":"1Sq7IhrZ8DDjtUOca77Nmm3Oyu8ExJdGb","K":"1iGVXtESXqUWZjuN6I64b1eC5nmvh7WE-","L":"1XKLQSBxwA8L2aLIpIsvyCLJohbYEvC9F","M":"1dM03d_dg35ENzi9ZlUHgJ3rLgG0sDxXl"};
 let s;try{s=L.validState(JSON.parse(localStorage.getItem(key)||'null'))}catch(_){s=L.initial()}
-// Preserve older EDU-01 saves while skipping the duplicate document-intro screen.
- if(s.scene==='S04'&&s.s04Mode==='eduIntro'){s.s04Mode='edu';s.eduPage='documents';}
+// Старые сохранения на eduIntro также проходят сюжетную прелюдию; её продолжение открывает документы.
  const materialsUI=window.CEH_MATERIALS.create({getState:()=>s,data:d,root:app});
  const A={title:'assets/optimized/backgrounds/CH1-IMG-001_Главный-экран.webp',gate:'assets/optimized/backgrounds/CH1-IMG-006_Внешняя проходная.webp',entry:'assets/optimized/backgrounds/CH1-IMG-002_Входная зона и турникеты.webp?v=approved-20261109',office:'assets/optimized/backgrounds/CH1-IMG-005_Технологический отдел.webp',engineer:'assets/optimized/backgrounds/CH1-IMG-014_Инженерный кабинет.webp',group:'assets/backgrounds/CH1-IMG-020_S03_three_characters.jpeg',badge:'assets/optimized/icons/CH404-CH1-S00-001_employee_badge_technician.webp',badgeFemale:'assets/icons/CH404-CH1-S00-002_employee_badge_female_blurred.png',irina:'assets/optimized/characters/CH1-IMG-013_Женский персонаж с планшетом.webp',irina_friendly:'assets/optimized/characters/CH1-IMG-015_irina_friendly.webp',irina_focused:'assets/optimized/characters/CH1-IMG-016_irina_focused.webp',meeting:'assets/backgrounds/CH1-IMG-019_S03_Переговорная_без_персонажей.jpeg',shop:'assets/backgrounds/CH1-IMG-009_Производственный цех.png',andrey:'assets/optimized/characters/CH1-IMG-012_Персонаж Андрей Громов.webp',marina:'assets/optimized/characters/CH1-IMG-011_Персонаж Марина Власова.webp'};
 function e(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -220,7 +219,7 @@ function render(){document.body.classList.toggle('s00-mobile-cover-active',s.sce
  if(s.s00===1)html=frame(A.gate,chapterDialogue('S00:gate:1','ЦЕХ 404','Первый день на предприятии','Сегодня твой первый день на машиностроительном предприятии «ЦЕХ 404». За проходной уже началась рабочая смена.', '',btn('Далее','s00next','','primary'),'inline'),'gate-scene');
  if(s.s00===2)html=frame(A.gate,chapterDialogue('S00:gate:2','ЦЕХ 404','Первый рабочий день','Тебе предстоит познакомиться с людьми, оборудованием и процессами, от которых зависит работа всего предприятия.', '',btn('Подойти к проходной','s00next','','primary'),'inline'),'gate-scene');
  if(s.s00===3)html=frame(A.entry,`<div class="glass"><h1>ДОПУСК НА ПРЕДПРИЯТИЕ</h1><p>Для входа на территорию необходимо оформить персональный пропуск.</p><label for="name">Как тебя зовут?</label><input id="name" maxlength="40" placeholder="Введите имя" value="${e(s.name)}">${btn('Получить пропуск','badge','','primary')}</div>`,'entrance-scene');
- if(s.s00===4)html=frame(A.entry,`<div class="glass badge-screen"><h1>Пропуск получен</h1><div class="badge-card"><img src="${(s.avatarRecommendation || window.CEH_NAME_REGISTRY?.detect(s.name)?.recommendedAvatar)==='female'?A.badgeFemale:A.badge}" alt="Пропуск техника-технолога" decoding="async" fetchpriority="high"><div class="badge-overlay"><strong>${e(s.name)}</strong></div></div>${btn('Пройти через турникет','next','S01','primary')}</div>`,'entrance-scene entrance-scene--badge');
+ if(s.s00===4)html=frame(A.entry,`<div class="glass badge-screen"><h1>Пропуск получен</h1><div class="badge-card"><img src="${(s.avatarRecommendation || window.CEH_NAME_REGISTRY?.detect(s.name)?.recommendedAvatar)==='female'?A.badgeFemale:A.badge}" alt="Пропуск специалиста по управлению качеством" decoding="async" fetchpriority="high"><div class="badge-overlay"><strong>${e(s.name)}</strong></div></div>${btn('Пройти через турникет','next','S01','primary')}</div>`,'entrance-scene entrance-scene--badge');
  }else if(s.scene==='S01'){
  const speaker=d.characters.irina;
  let text='';
@@ -293,8 +292,8 @@ function render(){document.body.classList.toggle('s00-mobile-cover-active',s.sce
   h+='<div class="otk-intro" aria-labelledby="otk-intro-title">'
      +'<div class="otk-intro__badge"><span aria-hidden="true">▤</span> ПРОИЗВОДСТВЕННОЕ ЗАДАНИЕ</div>'
      +'<div class="otk-intro__heading"><span class="otk-intro__heading-icon" aria-hidden="true">⌕</span><h2 id="otk-intro-title">Проверка документов ОТК</h2></div>'
-     +'<p class="otk-intro__lead">Ты сформировал инвестиционное предложение. Но достаточно ли данных, чтобы обосновать выбранные решения?</p>'
-     +'<p class="otk-intro__instruction">Изучи документы ОТК и проверь свои предположения.</p>'
+     +'<p class="otk-intro__lead">Предварительный инвестиционный портфель готов. Но прежде чем передавать его в комитет, нужно проверить, на каких данных основаны наши выводы.</p>'
+     +'<p class="otk-intro__instruction">Ирина Соколова, главный технолог: «В технологический отдел поступили материалы ОТК по конкретному случаю контроля детали В-20. В отчёте мы видим, что 60% дефектов выявляется на финальном контроле, но этот общий показатель не объясняет, что произошло в отдельном случае. Проверь акт и схему: установи, какое несоответствие подтверждено измерениями, а что пока нельзя считать доказанной причиной. После этого мы сможем оценить, достаточно ли оснований для выбранных инвестиций».</p>'
      +'<div class="otk-intro__docs" aria-label="Документы ОТК">'
      +'<div class="otk-intro__doc"><span class="otk-intro__doc-symbol" aria-hidden="true">⌖</span><span>Схема контроля наружного диаметра <strong>ЭК-В20-01</strong></span><img src="assets/edu01/schema-ek-v20-01.jpg" alt="" loading="lazy"></div>'
      +'<div class="otk-intro__doc"><span class="otk-intro__doc-symbol" aria-hidden="true">▤</span><span>Акт о несоответствии <strong>№ НС-008/26</strong></span><img src="assets/edu01/act-ns-008-26.jpg" alt="" loading="lazy"></div></div>'
@@ -422,7 +421,7 @@ function act(action,id){if(action==='eduToggleDocuments'&&s.scene==='S04'&&s.s04
 
  else if(action==='toggle'){if(s.selected.includes(id)){s.selected=s.selected.filter(x=>x!==id);s.budgetMessage=''}else{const item=d.initiatives.find(x=>x.id===id);const remaining=100-L.spent(s);if(item&&L.spent(s)+item.cost>100){s.budgetMessage='';showBudgetLimit(item,remaining);return}else if(item){s.selected=[...s.selected,id];s.budgetMessage=''}}s.showReview=false}
  else if(action==='review'&&s.selected.length&&L.spent(s)<=100)s.showReview=true;
- else if(action==='finish'&&L.spent(s)<=100&&s.selected.length){if(s.returnToReview){s.returnToReview=false;s.showReview=false;s.s04Mode='reviewFinal'}else{s.initialSelected=[...s.selected];s.eduStep=1;s.eduMessage='';s.eduPage='documents';s.eduResult=null;s.s04Mode='edu'}}
+ else if(action==='finish'&&L.spent(s)<=100&&s.selected.length){if(s.returnToReview){s.returnToReview=false;s.showReview=false;s.s04Mode='reviewFinal'}else{s.initialSelected=[...s.selected];s.eduStep=1;s.eduMessage='';s.eduPage='documents';s.eduResult=null;s.s04Mode='eduIntro'}}
  else if(action==='startEdu'){s.s04Mode='edu';s.eduPage='documents'}
  else if(action==='eduGoTask')s.eduPage='task';
  else if(action==='eduGoDocuments')s.eduPage='documents';
