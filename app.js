@@ -281,7 +281,7 @@ function render(){document.body.classList.toggle('s00-mobile-cover-active',s.sce
    if(s.showReview){
      // One text label per button; explicit mobile line breaks change presentation only.
      const reviewCta=(label,first,second,action,cls='')=>btn(label,action,'',cls).replace(e(label),'<span class="s04-review-cta-text"><span class="s04-review-cta-line">'+e(first)+'</span> <span class="s04-review-cta-line">'+e(second)+'</span></span>');
-     h+='<div class="feedback"><h2>Подтверждение портфеля</h2><p>Выбрано: '+e(s.selected.join(', '))+'</p><p>Стоимость: <b>'+spent+' млн у.е.</b></p><p>Сохранить предварительный портфель?</p><div class="portfolio-review-actions">'+reviewCta('Вернуться к редактору','Вернуться к','редактору','catalog')+reviewCta('Сохранить и продолжить','Сохранить и','продолжить','finish','primary')+'</div></div>';
+     h+='<div class="feedback"><h2>Подтверждение портфеля</h2><p>Выбрано: '+e(s.selected.join(', '))+'</p><p>Стоимость: <b>'+spent+' млн у.е.</b></p><p>Сохранить предварительный портфель?</p><div class="portfolio-review-actions">'+reviewCta('Вернуться к редактору','Вернуться к','редактору','catalog')+reviewCta('Сохранить и продолжить','Сохранить и','продолжить','savePortfolio','primary')+'</div></div>';
    }else{
      h+='<div class="portfolio-actions">'+btn(s.returnToReview?'Проверить изменения':'Проверить портфель','review','','primary')+'</div>';
    }
@@ -325,7 +325,7 @@ function render(){document.body.classList.toggle('s00-mobile-cover-active',s.sce
   const initial=Array.isArray(s.initialSelected)?s.initialSelected:[];
   h+='<section class="s04-review__intro" aria-label="Решение о портфеле"><h2><span class="s04-review__icon" aria-hidden="true">⇄</span><span>Сохранить или пересмотреть?</span></h2><p>Теперь у тебя больше информации. Готов оставить первоначальный инвестиционный портфель или хочешь его пересмотреть?</p></section>'+
     '<section class="s04-review__comparison" aria-label="Сравнение портфелей"><div class="s04-review__row"><strong>Первоначальный портфель:</strong><span>'+e(initial.join(', '))+' · '+initial.reduce((sum,id)=>sum+(d.initiatives.find(x=>x.id===id)?.cost||0),0)+' млн у.е.</span></div><div class="s04-review__row"><strong>Текущий портфель:</strong><span>'+e(s.selected.join(', '))+' · '+L.spent(s)+' млн у.е.</span></div></section>'+
-    '<div class="s04-review__actions">'+btn('Сохранить и продолжить','saveFinal','','primary')+btn('Пересмотреть портфель','revisePortfolio','','')+'</div>';
+    '<div class="s04-review__actions">'+btn('Сохранить и продолжить','confirmFinalPortfolio','','primary')+btn('Пересмотреть портфель','revisePortfolio','','')+'</div>';
  }else if(s.s04Mode==='savedFinal'){
   h+='<section class="s04-saved__result" aria-label="Итоги инвестиционного предложения"><h2><span class="s04-saved__check" aria-hidden="true">✓</span>Портфель сохранён</h2><p class="s04-saved__portfolio"><strong>Окончательный портфель:</strong> '+e((s.finalSelected||s.selected).join(', '))+' · '+L.spent({...s,selected:s.finalSelected||s.selected})+' млн у.е.</p><p class="s04-saved__edu"><span aria-hidden="true">✓</span> EDU-01 пройден.</p></section><section class="s04-saved__next" aria-label="Следующий этап"><span class="s04-saved__next-icon" aria-hidden="true">➜</span><p>Рекомендация подготовлена. Следующий этап — заседание инвестиционного комитета.</p></section><div class="s04-saved__actions">'+btn('Перейти к заседанию','committeeStart','','primary')+'</div>';
  }
@@ -414,7 +414,7 @@ function act(action,id){if(action==='eduToggleDocuments'&&s.scene==='S04'&&s.s04
 
  else if(action==='toggle'){if(s.selected.includes(id)){s.selected=s.selected.filter(x=>x!==id);s.budgetMessage=''}else{const item=d.initiatives.find(x=>x.id===id);const remaining=100-L.spent(s);if(item&&L.spent(s)+item.cost>100){s.budgetMessage='';showBudgetLimit(item,remaining);return}else if(item){s.selected=[...s.selected,id];s.budgetMessage=''}}s.showReview=false}
  else if(action==='review'&&s.selected.length&&L.spent(s)<=100)s.showReview=true;
- else if(action==='finish'&&L.spent(s)<=100&&s.selected.length){if(s.returnToReview){s.returnToReview=false;s.showReview=false;s.s04Mode='reviewFinal'}else{s.initialSelected=[...s.selected];s.eduStep=1;s.eduMessage='';s.eduPage='documents';s.eduResult=null;s.s04Mode='eduIntro'}}
+ else if((action==='finish'||action==='savePortfolio')&&s.scene==='S04'&&s.s04Mode==='catalog'&&s.showReview&&L.spent(s)<=100&&s.selected.length){if(s.returnToReview){s.returnToReview=false;s.showReview=false;s.s04Mode='reviewFinal'}else{s.initialSelected=[...s.selected];s.eduStep=1;s.eduMessage='';s.eduPage='documents';s.eduResult=null;s.s04Mode='eduIntro'}}
  else if(action==='startEdu'){s.s04Mode='edu';s.eduPage='documents'}
  else if(action==='eduGoTask')s.eduPage='task';
  else if(action==='eduGoDocuments')s.eduPage='documents';
@@ -425,7 +425,7 @@ function act(action,id){if(action==='eduToggleDocuments'&&s.scene==='S04'&&s.s04
  else if(action==='edu4'){const chosen=[...app.querySelectorAll('input[name="edu-info"]:checked')].map(x=>x.value).sort();if(chosen.join(',')==='1,2,3,4'){s.eduStep=5;s.eduPage='result';s.eduResult={title:'Проверка завершена!',message:'Ты определил, какие сведения нужны для обоснования инвестиций.',conclusion:'Перед выбором мероприятий необходимо дополнительно проверить причины, частоту отклонений и влияние контроля на производственный поток.'};s.eduMessage=''}else{showEduFeedback('Подумай, какие данные позволят установить, где возникло отклонение, насколько регулярно оно повторяется и можно ли выявить его раньше. Проверь также влияние очередей и ожидания на контроль. Один дефект сам по себе ещё не доказывает необходимость покупки станка.');return}}
  else if(action==='gromovNext'&&s.scene==='S04'&&s.s04Mode==='gromov'){s.eduGromovIndex=2;s.s04Mode='reviewFinal'}
  else if(action==='revisePortfolio'){s.returnToReview=true;s.s04Mode='catalog';s.showReview=false;s.budgetMessage=''}
- else if(action==='saveFinal'){s.finalSelected=[...s.selected];s.s04Mode='savedFinal'}
+ else if((action==='saveFinal'||action==='confirmFinalPortfolio')&&s.scene==='S04'&&s.s04Mode==='reviewFinal'&&s.selected.length&&L.spent(s)<=100){s.finalSelected=[...s.selected];s.s04Mode='savedFinal'}
  else if(action==='committeeStart'&&s.scene==='S04'&&s.s04Mode==='savedFinal'){s.scene='S05';s.committeeDecision=null;s.s05Phase='committee'}
  else if(action==='committeeChoose'&&s.scene==='S05'&&['conditions','confidence','stage'].includes(id)){s.committeeDecision=id}
  else if(action==='committeeRevise'&&s.scene==='S05'&&s.s05Phase==='committee'){s.committeeDecision=null}
