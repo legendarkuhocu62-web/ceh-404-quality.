@@ -18,14 +18,17 @@ const key='ceh404.quality.mdk0101.20261216';
   const intro=page.locator('.game-dialogue__panel');
   await intro.waitFor({state:'visible'});
   assert.match(await intro.innerText(),/Ирина Соколова/,'EDU-01 must show Irina, not an empty background');
+  // Read through the complete character dialogue before opening the documents.
+  for(let pageNo=0;pageNo<4 && await page.locator('[data-act="startEdu"]').count()===0;pageNo++){
+    const more=page.locator('[data-act="dlgMore"]');
+    assert.ok(await more.count()>0,'dialogue page must have a next action');
+    await more.click();
+  }
   await page.locator('[data-act="startEdu"]').click();
   assert.equal((await page.evaluate(()=>window.__CEH_TEST__.getState())).s04Mode,'edu','dialogue CTA must open documents');
-  await page.evaluate(key=>{
-    const s=window.CEH_LOGIC.initial();
-    localStorage.setItem(key,JSON.stringify({...s,scene:'S04',s04Mode:'edu',eduStep:1,eduPage:'documents',selected:['A'],name:'Тест'}));
-  },key);
-  await page.reload();
   const docs=page.locator('.edu-reference .edu-document-card--row');
+  await page.locator('.edu-reference__heading').waitFor({state:'visible'});
+  assert.equal(await docs.count(),2,'actual startEdu transition must render both OTK documents without reseeding/reloading');
   assert.equal(await docs.count(),2,'two original approved documents must be accessible');
   assert.equal(await page.locator('#edu-low').count(),0,'task must be a separate screen');
   await docs.first().click();
