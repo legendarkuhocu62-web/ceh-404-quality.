@@ -7,6 +7,24 @@ const key='ceh404.quality.mdk0101.20261216';
   const page=await browser.newPage({viewport:{width,height}});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('http://127.0.0.1:8765/');
+  // Exercise the actual S04 portfolio-save route, not only a seeded EDU screen.
+  await page.evaluate(key=>{
+    const s=window.CEH_LOGIC.initial();
+    localStorage.setItem(key,JSON.stringify({...s,scene:'S04',s04Mode:'catalog',showReview:true,selected:['A'],name:'Тест'}));
+  },key);
+  await page.reload();
+  await page.locator('[data-act="finish"]').click();
+  assert.equal((await page.evaluate(()=>window.__CEH_TEST__.getState())).s04Mode,'eduIntro','saving the portfolio must enter EDU-01');
+  const intro=page.locator('.game-dialogue__panel');
+  await intro.waitFor({state:'visible'});
+  assert.match(await intro.innerText(),/Ирина Соколова/,'EDU-01 must show Irina, not an empty background');
+  await page.locator('[data-act="startEdu"]').click();
+  assert.equal((await page.evaluate(()=>window.__CEH_TEST__.getState())).s04Mode,'edu','dialogue CTA must open documents');
+  await page.evaluate(key=>{
+    const s=window.CEH_LOGIC.initial();
+    localStorage.setItem(key,JSON.stringify({...s,scene:'S04',s04Mode:'edu',eduStep:1,eduPage:'documents',selected:['A'],name:'Тест'}));
+  },key);
+  await page.reload();
   await page.evaluate(key=>{
     const s=window.CEH_LOGIC.initial();
     localStorage.setItem(key,JSON.stringify({...s,scene:'S04',s04Mode:'edu',eduStep:1,eduPage:'documents',selected:['A'],name:'Тест'}));
