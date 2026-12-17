@@ -281,7 +281,7 @@ function render(){document.body.classList.toggle('s00-mobile-cover-active',s.sce
    if(s.showReview){
      // One text label per button; explicit mobile line breaks change presentation only.
      const reviewCta=(label,first,second,action,cls='')=>btn(label,action,'',cls).replace(e(label),'<span class="s04-review-cta-text"><span class="s04-review-cta-line">'+e(first)+'</span> <span class="s04-review-cta-line">'+e(second)+'</span></span>');
-     h+='<div class="feedback"><h2>Подтверждение портфеля</h2><p>Выбрано: '+e(s.selected.join(', '))+'</p><p>Стоимость: <b>'+spent+' млн у.е.</b></p><p>Сохранить предварительный портфель?</p><div class="portfolio-review-actions">'+reviewCta('Вернуться к редактору','Вернуться к','редактору','catalog')+reviewCta('Сохранить и продолжить','Сохранить и','продолжить','savePortfolio','primary')+'</div></div>';
+     h+='<div class="feedback"><h2>Подтверждение портфеля</h2><p>Выбрано: '+e(s.selected.join(', '))+'</p><p>Стоимость: <b>'+spent+' млн у.е.</b></p><p>Сохранить предварительный портфель?</p><div class="portfolio-review-actions">'+reviewCta('Вернуться к редактору','Вернуться к','редактору','catalog')+reviewCta('Сохранить и продолжить','Сохранить и','продолжить','finish','primary')+'</div></div>';
    }else{
      h+='<div class="portfolio-actions">'+btn(s.returnToReview?'Проверить изменения':'Проверить портфель','review','','primary')+'</div>';
    }
