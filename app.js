@@ -214,7 +214,7 @@ function syncStartHitbox(){
  hit.style.height='100%';
 }
 
-function render(){document.body.classList.toggle('s00-mobile-cover-active',s.scene==='S00'&&s.s00===0);document.body.classList.toggle('s00-desktop-cover-active',s.scene==='S00'&&s.s00===0);document.body.classList.toggle('s00-mobile-badge-active',s.scene==='S00'&&s.s00===4);document.body.classList.toggle('dialogue-mode-active',s.scene==='S01'||(s.scene==='S03'&&(!!s.s03Person||s.s03ConclusionSeen))||(s.scene==='S04'&&s.s04Mode==='gromov')||(s.scene==='S05'&&s.s05Phase!=='committee')||(s.scene==='S06'&&!s.s06IntroSeen)||(s.scene==='S02'&&['intro','feedback'].includes(s.s02Step)));document.body.classList.toggle('s02-view-active',s.scene==='S02');document.body.classList.toggle('s03-mobile-choice-active',s.scene==='S03'&&!s.s03Person&&!s.s03ConclusionSeen);let html='';if(s.scene==='S00'){
+function render(){document.body.classList.toggle('s00-mobile-cover-active',s.scene==='S00'&&s.s00===0);document.body.classList.toggle('s00-desktop-cover-active',s.scene==='S00'&&s.s00===0);document.body.classList.toggle('s00-mobile-badge-active',s.scene==='S00'&&s.s00===4);document.body.classList.toggle('dialogue-mode-active',s.scene==='S01'||(s.scene==='S03'&&(!!s.s03Person||s.s03ConclusionSeen))||(s.scene==='S04'&&['gromov','eduIntro'].includes(s.s04Mode))||(s.scene==='S05'&&s.s05Phase!=='committee')||(s.scene==='S06'&&!s.s06IntroSeen)||(s.scene==='S02'&&['intro','feedback'].includes(s.s02Step)));document.body.classList.toggle('s02-view-active',s.scene==='S02');document.body.classList.toggle('s03-mobile-choice-active',s.scene==='S03'&&!s.s03Person&&!s.s03ConclusionSeen);let html='';if(s.scene==='S00'){
  if(s.s00===0)html=frame(A.title,`<div class="desktop-start-visual"><picture><source media="(min-aspect-ratio: 21/10)" srcset="assets/optimized/backgrounds/CH1-IMG-001_S00_desktop_wide_2048x941.svg"><img src="${A.title}" alt="ЦЕХ 404 — производственная игра-симулятор. Начало игры." fetchpriority="high"></picture><button type="button" class="desktop-start-hitbox" data-act="s00next" aria-label="Начать игру"></button></div><div class="mobile-start-visual"><img src="assets/backgrounds/CH1-IMG-021_S00_start_mobile_composite.jpeg" alt="ЦЕХ 404 — производственная игра-симулятор, мобильная стартовая заставка" fetchpriority="high"><button type="button" class="mobile-start-hitbox" data-act="s00next" aria-label="Начать игру"></button></div>`,'cover mobile-cover-s00');
  if(s.s00===1)html=frame(A.gate,chapterDialogue('S00:gate:1','ЦЕХ 404','Первый день на предприятии','Сегодня твой первый день на машиностроительном предприятии «ЦЕХ 404». За проходной уже началась рабочая смена.', '',btn('Далее','s00next','','primary'),'inline'),'gate-scene');
  if(s.s00===2)html=frame(A.gate,chapterDialogue('S00:gate:2','ЦЕХ 404','Первый рабочий день','Тебе предстоит познакомиться с людьми, оборудованием и процессами, от которых зависит работа всего предприятия.', '',btn('Подойти к проходной','s00next','','primary'),'inline'),'gate-scene');
@@ -287,17 +287,10 @@ function render(){document.body.classList.toggle('s00-mobile-cover-active',s.sce
    }
    h+='</aside></div>';
  }else if(s.s04Mode==='eduIntro'){
-  // Programmatic industrial-style panel based on approved visual reference.
-  // Do not use a flat screenshot: controls stay accessible and functional.
-  h+='<div class="otk-intro" aria-labelledby="otk-intro-title">'
-     +'<div class="otk-intro__badge"><span aria-hidden="true">▤</span> ПРОИЗВОДСТВЕННОЕ ЗАДАНИЕ</div>'
-     +'<div class="otk-intro__heading"><span class="otk-intro__heading-icon" aria-hidden="true">⌕</span><h2 id="otk-intro-title">Проверка документов ОТК</h2></div>'
-     +'<p class="otk-intro__lead">Предварительный инвестиционный портфель готов. Но прежде чем передавать его в комитет, нужно проверить, на каких данных основаны наши выводы.</p>'
-     +'<p class="otk-intro__instruction">Ирина Соколова, главный технолог: «В технологический отдел поступили материалы ОТК по конкретному случаю контроля детали В-20. В отчёте мы видим, что 60% дефектов выявляется на финальном контроле, но этот общий показатель не объясняет, что произошло в отдельном случае. Проверь акт и схему: установи, какое несоответствие подтверждено измерениями, а что пока нельзя считать доказанной причиной. После этого мы сможем оценить, достаточно ли оснований для выбранных инвестиций».</p>'
-     +'<div class="otk-intro__docs" aria-label="Документы ОТК">'
-     +'<div class="otk-intro__doc"><span class="otk-intro__doc-symbol" aria-hidden="true">⌖</span><span>Схема контроля наружного диаметра <strong>ЭК-В20-01</strong></span><img src="assets/edu01/schema-ek-v20-01.jpg" alt="" loading="lazy"></div>'
-     +'<div class="otk-intro__doc"><span class="otk-intro__doc-symbol" aria-hidden="true">▤</span><span>Акт о несоответствии <strong>№ НС-008/26</strong></span><img src="assets/edu01/act-ns-008-26.jpg" alt="" loading="lazy"></div></div>'
-     +btn('Открыть документы','startEdu','','primary')+'</div>';
+  // EDU-01 begins as a character dialogue, not as text embedded in the document screen.
+  const speech='В технологический отдел поступили материалы ОТК по конкретному случаю контроля детали В-20. В отчёте мы видим, что 60% дефектов выявляется на финальном контроле, но этот общий показатель не объясняет, что произошло в отдельном случае. Проверь акт и схему: установи, какое несоответствие подтверждено измерениями, а что пока нельзя считать доказанной причиной. После этого мы сможем оценить, достаточно ли оснований для выбранных инвестиций.';
+  const content=chapterDialogue('S04:edu01:irina','Ирина Соколова','Главный технолог',speech,A.irina_focused,btn('Открыть документы ОТК','startEdu','','primary'));
+  html=frame(A.engineer,content,'dialogue-stage dialogue-stage--office edu01-dialogue-scene');
  }else if(s.s04Mode==='edu'){
   // Reference flow: documents → task → feedback, with separate mobile screens.
   // All four approved tasks, original scans and answer checks remain unchanged.
