@@ -25,11 +25,6 @@ const key='ceh404.quality.mdk0101.20261216';
     localStorage.setItem(key,JSON.stringify({...s,scene:'S04',s04Mode:'edu',eduStep:1,eduPage:'documents',selected:['A'],name:'Тест'}));
   },key);
   await page.reload();
-  await page.evaluate(key=>{
-    const s=window.CEH_LOGIC.initial();
-    localStorage.setItem(key,JSON.stringify({...s,scene:'S04',s04Mode:'edu',eduStep:1,eduPage:'documents',selected:['A'],name:'Тест'}));
-  },key);
-  await page.reload();
   const docs=page.locator('.edu-reference .edu-document-card--row');
   assert.equal(await docs.count(),2,'two original approved documents must be accessible');
   assert.equal(await page.locator('#edu-low').count(),0,'task must be a separate screen');
