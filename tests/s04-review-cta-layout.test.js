@@ -52,10 +52,20 @@ const KEY='ceh404.quality.mdk0101.20261216';
    const saved=await page.evaluate(()=>window.__CEH_TEST__.getState());
    assert.equal(saved.s04Mode,'eduIntro','save must open the approved OTK introduction before EDU-01');
    assert.deepEqual(saved.initialSelected,['C'],'initial portfolio not preserved');
+   // The approved dialogue has two pages on mobile: advance it before
+   // activating the final "Open OTK documents" action.
+   for(let pageNo=0;pageNo<4 && await page.locator('[data-act="startEdu"]').count()===0;pageNo++){
+    const more=page.locator('[data-act="dlgMore"]');
+    assert.ok(await more.count()>0,'EDU-01 dialogue must offer a next page before the document action');
+    await more.click();
+   }
    await page.locator('[data-act="startEdu"]').click();
    const openedEdu=await page.evaluate(()=>window.__CEH_TEST__.getState());
    assert.equal(openedEdu.s04Mode,'edu','OTK introduction must lead to the EDU-01 documents');
    assert.equal(openedEdu.eduPage,'documents','EDU-01 must begin with the source documents');
+   assert.ok(await page.locator('.investment-scene .edu-reference__heading').isVisible(),'EDU-01 document screen must render visibly');
+   assert.ok(await page.locator('.edu-document-card--row').count()===2,'both approved OTK documents must be present');
+   assert.ok(await page.locator('[data-act="eduGoTask"]').isVisible(),'EDU-01 task button must be visible');
    assert.deepEqual(errors,[],'browser errors '+width+'x'+height);
    console.log('PASS S04 confirmation CTA breaks '+width+'x'+height);
    await page.close();
