@@ -37,8 +37,8 @@
 </g>
 <rect x="370" y="420" width="280" height="330" rx="24" fill="none" stroke="#8b9bab" stroke-width="6"/>
 <g opacity=".22" fill="#7f91a4"><path d="M830 570v-80h42v80h34V450h42v120h34V520h42v50h34v-100h42v100h48v-150h42v150z"/></g>
-<text x="720" y="690" font-family="Arial,sans-serif" font-size="47" font-weight="700" fill="#172536">Специалист по управлению</text>
-<text x="720" y="752" font-family="Arial,sans-serif" font-size="54" font-weight="700" fill="#172536">качеством</text>
+<text x="720" y="690" font-family="Arial,sans-serif" font-size="50" font-weight="700" fill="#172536">Специалист по</text>
+<text x="720" y="752" font-family="Arial,sans-serif" font-size="47" font-weight="700" fill="#172536">управлению качеством</text>
 <path d="M720 780H1190" stroke="#8796a7" stroke-width="4"/>
 <rect x="720" y="824" width="486" height="70" rx="8" fill="url(#orange)"/>
 <text x="963" y="871" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="800" letter-spacing="3" fill="#fff">СОТРУДНИК</text>
