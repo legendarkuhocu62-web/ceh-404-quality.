@@ -73,7 +73,7 @@ const KEY='ceh404.quality.mdk0101.20261216';
    },KEY);
    await page.reload({waitUntil:'load'});
    await page.waitForFunction(()=>window.CEH_PRELOAD.stats().started.some(url=>
-     url.includes('CH404-CH1-S00-002_employee_badge_female_blurred.png')),{timeout:15000});
+     url.includes('quality-specialist-badge-female.svg')),{timeout:15000});
    assert.equal((await page.evaluate(()=>window.__CEH_TEST__.getState())).scene,'S00');
    assert.deepEqual(errors,[],'preload JS errors '+width+'x'+height);
    console.log('PASS next-scene preload '+width+'x'+height);
