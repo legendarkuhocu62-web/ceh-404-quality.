@@ -2398,3 +2398,25 @@ body.dialogue-mode-active #app .game-dialogue__text--question p{
 #app .dialogue-stage--meeting .game-dialogue__actions [data-act="s03Ask"] .s03-question-first{
   margin-right:.3em;
 }
+
+
+/* S03 follow-up: keep the two phrase fragments in natural inline text flow.
+   The previous mobile flex-column rule split fragments without a reliable gap. */
+@media(max-width:720px){
+ #app .dialogue-stage--meeting .game-dialogue__actions button[data-act="s03Ask"]{
+  display:block!important;
+  flex-direction:initial!important;
+  white-space:normal!important;
+  line-height:1.35!important;
+  text-align:center!important;
+ }
+ #app .dialogue-stage--meeting .game-dialogue__actions button[data-act="s03Ask"] .s03-question-first,
+ #app .dialogue-stage--meeting .game-dialogue__actions button[data-act="s03Ask"] .s03-question-second{
+  display:inline!important;
+  white-space:normal!important;
+  line-height:inherit!important;
+ }
+ #app .dialogue-stage--meeting .game-dialogue__actions button[data-act="s03Ask"] .s03-question-first{
+  margin-right:.35em!important;
+ }
+}
