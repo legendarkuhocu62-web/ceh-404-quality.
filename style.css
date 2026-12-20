@@ -2380,3 +2380,21 @@ body.dialogue-mode-active #app .game-dialogue__text--question p{
   overflow:hidden;
  }
 }
+
+
+/* Точечная правка S03: не склеивать две части текста кнопок дополнительных вопросов.
+   Только визуальная раскладка кнопок; сценарий и обработчики не меняются. */
+#app .dialogue-stage--meeting .game-dialogue__actions [data-act="s03Ask"]{
+  display:block!important;
+  flex-direction:initial!important;
+  text-align:center;
+  white-space:normal!important;
+}
+#app .dialogue-stage--meeting .game-dialogue__actions [data-act="s03Ask"] .s03-question-first,
+#app .dialogue-stage--meeting .game-dialogue__actions [data-act="s03Ask"] .s03-question-second{
+  display:inline!important;
+  white-space:normal!important;
+}
+#app .dialogue-stage--meeting .game-dialogue__actions [data-act="s03Ask"] .s03-question-first{
+  margin-right:.3em;
+}
